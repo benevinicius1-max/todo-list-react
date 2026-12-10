@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Button } from './Button'
 import { Card } from './Card'
 import { Input } from './Input'
+import { TermosDeUsoModal } from './TermosDeUsoModal'
 
 function CadastroForm() {
   const [nome, setNome] = useState('')
@@ -12,6 +13,7 @@ function CadastroForm() {
   const [aceiteTermos, setAceiteTermos] = useState(false)
   const [erro, setErro] = useState('')
   const [mensagem, setMensagem] = useState('')
+  const [termosAbertos, setTermosAbertos] = useState(false)
 
   function aoSubmeter(event) {
     event.preventDefault()
@@ -102,7 +104,17 @@ function CadastroForm() {
             checked={aceiteTermos}
             onChange={(event) => setAceiteTermos(event.target.checked)}
           />
-          <span>Ao continuar, você aceita os termos de uso do ToDo List.</span>
+          <span>
+            Ao continuar, você aceita os{' '}
+            <button
+              type="button"
+              className="inline text-primary-pressed underline cursor-pointer hover:text-primary"
+              onClick={() => setTermosAbertos(true)}
+            >
+              termos de uso
+            </button>{' '}
+            do ToDo List.
+          </span>
         </label>
         {erro && (
           <p role="alert" className="text-danger text-sm">
@@ -124,6 +136,7 @@ function CadastroForm() {
           Entrar
         </Link>
       </p>
+      <TermosDeUsoModal open={termosAbertos} onClose={() => setTermosAbertos(false)} />
     </Card>
   )
 }
