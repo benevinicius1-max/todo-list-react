@@ -4,6 +4,7 @@ import { Button } from './Button'
 import { Card } from './Card'
 import { Input } from './Input'
 import { TermosDeUsoModal } from './TermosDeUsoModal'
+import { usuarioService } from '../services/usuarioService'
 
 function CadastroForm() {
   const [nome, setNome] = useState('')
@@ -14,8 +15,9 @@ function CadastroForm() {
   const [erro, setErro] = useState('')
   const [mensagem, setMensagem] = useState('')
   const [termosAbertos, setTermosAbertos] = useState(false)
+  const [enviando, setEnviando] = useState(false)
 
-  function aoSubmeter(event) {
+  async function aoSubmeter(event) {
     event.preventDefault()
     setErro('')
     setMensagem('')
@@ -55,7 +57,15 @@ function CadastroForm() {
       return
     }
 
-    setMensagem('Formulário válido!')
+    setEnviando(true)
+    try {
+      const novoUsuario = await usuarioService.criar({ nome, email, senha })
+      setMensagem(`Conta criada! Bem-vindo, ${novoUsuario.nome}!`)
+    } catch (e) {
+      setErro(e.message)
+    } finally {
+      setEnviando(false)
+    }
   }
 
   return (
@@ -126,8 +136,8 @@ function CadastroForm() {
             {mensagem}
           </p>
         )}
-        <Button type="submit" variant="primary">
-          Criar conta
+        <Button type="submit" variant="primary" disabled={enviando}>
+          {enviando ? 'Criando conta...' : 'Criar conta'}
         </Button>
       </form>
       <p className="text-center text-sm text-on-surface-muted">

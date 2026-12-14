@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #f3ece0;      /* fundo da página (creme) */
-  --color-surface: #faf6ef;         /* fundo de cartões e painéis */
-  --color-surface-raised: #fdfbf7;
-  --color-on-surface: #4a3b31;       /* texto principal */
-  --color-on-surface-muted: #8a7a6b; /* texto secundário, mais apagado */
-  --color-outline: #dcd0bf;          /* bordas e linhas divisórias */
-  --color-primary: #ef8c6f;          /* coral: ação principal */
-  --color-primary-pressed: #d9755a;  /* coral mais escuro: hover e links */
-  --color-secondary: #8fb894;        /* sálvia */
-  --color-accent: #f3c267;           /* âmbar */
-  --color-success: #8fb894;          /* sucesso (mesmo tom da sálvia) */
-  --color-danger: #e2777a;           /* erro e açôes destrutivas */
-  --font-sans: system-ui, -apple-system-ui, ui-rounded, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif;
+  --color-background: #f4f5f0;      /* fundo da página (creme esverdeado) */
+  --color-surface: #ffffff;         /* fundo de cartões e painéis */
+  --color-surface-raised: #fafbf8;
+  --color-on-surface: #202d27;       /* texto principal */
+  --color-on-surface-muted: #64736b; /* texto secundário, mais apagado */
+  --color-outline: #dce3dc;          /* bordas e linhas divisórias */
+  --color-primary: #26735b;          /* verde-esmeralda: ação principal */
+  --color-primary-pressed: #1b5744;  /* verde mais escuro: hover e links */
+  --color-secondary: #a8c5b5;        /* sálvia */
+  --color-accent: #d4a853;           /* dourado */
+  --color-success: #278354;          /* sucesso */
+  --color-danger: #c94c4c;           /* erro e ações destrutivas */
+  --font-sans: system-ui, -apple-system, ui-rounded, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif;
   --text-md: 1.125rem; /*18px - o Tailwind não tem "md", criamos */
   --text-lg: 1.375rem; /*22px */
   --text-xl: 1.75rem;  /*28px - títulos de páginas */
@@ -24,10 +24,10 @@
   --radius-sm: 16px; /* badges e itens pequenos */
   --radius-md: 24px; /* botões e campos */
   --radius-lg: 32px; /* cartões */
-  --shadow-sm: -4px -4px 8px rgba(255, 255, 255, 0.7), 4px 4px 8px rgba(174, 141, 112, 0.25);
-  --shadow-md: -8px -8px 16px rgba(255, 255, 255, 0.7), 8px 8px 16px rgba(174, 141, 112, 0.3);
-  --shadow-lg: -12px -12px 32px rgba(255, 255, 255, 0.5), 12px 12px 32px rgba(174, 141, 112, 0.35);
-  --shadow-pressed: inset -6px -6px 12px rgba(255, 255, 255, 0.7), inset 6px 6px 12px rgba(174, 141, 112, 0.3);
+  --shadow-sm: -4px -4px 8px rgba(255, 255, 255, 0.8), 4px 4px 8px rgba(32, 45, 39, 0.08);
+  --shadow-md: -8px -8px 16px rgba(255, 255, 255, 0.7), 8px 8px 16px rgba(32, 45, 39, 0.12);
+  --shadow-lg: -12px -12px 32px rgba(255, 255, 255, 0.6), 12px 12px 32px rgba(32, 45, 39, 0.15);
+  --shadow-pressed: inset -6px -6px 12px rgba(255, 255, 255, 0.7), inset 6px 6px 12px rgba(32, 45, 39, 0.12);
   --container-narrow: 680px; /* páginas de leitura e formulário */
   --container-wide: 1200px; /* seções largas da landing */
 }

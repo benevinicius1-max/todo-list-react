@@ -16,7 +16,7 @@ function LandingFooter() {
         </Link>
       </nav>
       <p className="text-on-surface-muted text-xs">
-        Desenvolvido por Jeremias O Nunes — projeto de estudo em React.
+        Desenvolvido por Vinicius Benedetti — projeto de estudo em React.
       </p>
     </footer>
   )

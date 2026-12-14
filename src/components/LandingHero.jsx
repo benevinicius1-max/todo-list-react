@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 function LandingHero() {
   return (
-    <section className="flex flex-col items-center text-center gap-5 pt-16 px-4 pb-12 max-w-narrow mxauto">
+    <section className="flex flex-col items-center text-center gap-5 pt-16 px-4 pb-12 w-full max-w-narrow mx-auto">
       <span className="inline-flex px-4 py-1.5 rounded-full bg-surface border border-outline text-sm text-on-surface-muted">
         Grátis, sem instalar nada
       </span>
