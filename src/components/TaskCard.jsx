@@ -1,5 +1,7 @@
 import { AlertTriangle, Calendar, Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
+
+// As tarefas agora são salvas na API, pelo httpClient.
 import { taskService } from '../services/taskService'
 import { estaAtrasada, formatarPrazo } from '../utils/tasks'
 import { Button } from './Button'
