@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { registrarAoSessaoInvalida } from '../services/httpClient'
 import { usuarioService } from '../services/usuarioService'
-import { lerUsuarioIdPersistido, persistirUsuarioId } from './authStorage'
+import { lerToken, persistirToken } from './authStorage'
 
 const AuthContext = createContext(null)
 
@@ -11,19 +12,19 @@ function AuthProvider({ children }) {
   useEffect(() => {
     let cancelado = false
 
+    registrarAoSessaoInvalida(() => {
+      persistirToken(null)
+      setUsuario(null)
+    })
+
     async function hidratar() {
+      if (!lerToken()) return
+
       try {
-        const usuarioId = lerUsuarioIdPersistido()
-        if (!usuarioId) return
-        const encontrado = await usuarioService.buscarPorId(usuarioId)
-        if (cancelado) return
-        if (encontrado) {
-          setUsuario(encontrado)
-        } else {
-          persistirUsuarioId(null)
-        }
+        const conta = await usuarioService.buscarContaAtual()
+        if (!cancelado) setUsuario(conta)
       } catch {
-        persistirUsuarioId(null)
+        if (!cancelado) setUsuario(null)
       }
     }
 
@@ -36,26 +37,30 @@ function AuthProvider({ children }) {
     }
   }, [])
 
+  function abrirSessao(sessao) {
+    persistirToken(sessao.accessToken)
+    setUsuario(sessao.usuario)
+    return sessao.usuario
+  }
+
   async function login(email, senha) {
-    const encontrado = await usuarioService.verificarCredenciais(email, senha)
-    if (!encontrado) {
+    const sessao = await usuarioService.verificarCredenciais(email, senha)
+
+    if (!sessao) {
       return null
     }
-    setUsuario(encontrado)
-    persistirUsuarioId(encontrado.id)
-    return encontrado
+
+    return abrirSessao(sessao)
   }
 
   function logout() {
     setUsuario(null)
-    persistirUsuarioId(null)
+    persistirToken(null)
   }
 
   async function cadastrar(dados) {
-    const novoUsuario = await usuarioService.criar(dados)
-    setUsuario(novoUsuario)
-    persistirUsuarioId(novoUsuario.id)
-    return novoUsuario
+    const sessao = await usuarioService.criar(dados)
+    return abrirSessao(sessao)
   }
 
   const valor = {
@@ -72,9 +77,11 @@ function AuthProvider({ children }) {
 
 function useAuth() {
   const contexto = useContext(AuthContext)
+
   if (!contexto) {
     throw new Error('useAuth precisa ser usado dentro de um AuthProvider.')
   }
+
   return contexto
 }
 
